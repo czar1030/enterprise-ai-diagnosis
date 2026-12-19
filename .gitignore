@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+data/diagnosis.db
+data/diagnosis.db-*
+data/headless-profile/
+data/shot-profile-*/

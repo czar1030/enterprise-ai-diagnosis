@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="20 分钟企业 AI 转型快速诊断，输出可执行的智能体建议、工期与价格区间。">
+  <title>诊断台 · 企业 AI 转型快速诊断</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+      <div class="brand-lockup">
+        <div class="brand-mark">AI</div>
+        <div><strong>诊断台</strong><span>AI transformation</span></div>
+      </div>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="main-nav">
+        <button class="nav-item active" data-view="diagnose"><i data-lucide="scan-line"></i><span>快速诊断</span><b>01</b></button>
+        <button class="nav-item" data-view="samples"><i data-lucide="files"></i><span>样例报告</span><b>03</b></button>
+        <button class="nav-item" data-view="knowledge"><i data-lucide="library-big"></i><span>专业知识库</span><b>21</b></button>
+        <button class="nav-item" data-view="method"><i data-lucide="route"></i><span>诊断方法</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="boundary-card"><i data-lucide="shield-check"></i><div><strong>人机协作边界</strong><span>对外发送、高风险判断保留人工确认。</span></div></div>
+        <div class="sidebar-user"><div class="avatar">SP</div><div><strong>数命 SPU 社区</strong><span>T06 · 社区与本地服务</span></div><i data-lucide="more-horizontal"></i></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="crumbs"><span>工作台</span><i data-lucide="chevron-right"></i><strong id="crumbCurrent">快速诊断</strong></div>
+        <div class="top-actions">
+          <span class="system-status"><span class="status-dot"></span>本地数据已保存</span>
+          <button class="icon-button" id="themeToggle" aria-label="切换深浅色模式" title="切换深浅色模式"><i data-lucide="sun-moon"></i></button>
+          <button class="help-button" id="openMethod"><i data-lucide="circle-help"></i><span>使用说明</span></button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-diagnose">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span>企业 AI 转型快速诊断 · #31</div>
+            <h1>20 分钟，把“怎么用 AI”<br><em>变成一份可执行的下一步。</em></h1>
+            <p class="lede">用 10 个问题还原业务现状，诊断智能体会筛选价值场景，给出启动决策、3 个可落地建议、7 天验证计划、工期和价格区间。</p>
+          </div>
+          <div class="heading-meta"><span class="mono">DIAGNOSIS / 10 Q</span><span class="meta-divider"></span><span>建议在业务负责人参与时进行</span></div>
+        </div>
+
+        <div class="quick-stats">
+          <div class="stat-cell"><span>问题数</span><strong>10</strong><small>控制在 20 分钟内</small></div>
+          <div class="stat-cell"><span>输出</span><strong>03</strong><small>个智能体建议</small></div>
+          <div class="stat-cell"><span>报告格式</span><strong>MD</strong><small>可下载、可打印</small></div>
+          <div class="stat-cell accent-cell"><span>收益口径</span><strong>谨慎</strong><small>只估工作量与成本</small></div>
+        </div>
+
+        <div class="diagnosis-layout">
+          <section class="chat-panel panel" aria-label="诊断对话">
+            <div class="panel-header chat-header">
+              <div class="panel-title"><div class="agent-icon"><i data-lucide="sparkles"></i></div><div><strong>诊断智能体</strong><span>循证提问 · 逐步收敛</span></div></div>
+              <div class="chat-header-right"><span class="live-pill"><span></span>LIVE</span><span class="timer" id="timer">00:00</span></div>
+            </div>
+            <div class="progress-wrap"><div class="progress-label"><span>诊断进度</span><strong id="progressText">1 / 10</strong></div><div class="progress-track"><div class="progress-value" id="progressValue"></div></div></div>
+            <div class="chat-scroll" id="chatMessages" aria-live="polite"></div>
+            <div class="chat-composer" id="composer"><div class="composer-hint"><i data-lucide="lock-keyhole"></i>仅用于本次诊断，不上传外部服务</div><div class="composer-control" id="composerControl"></div></div>
+          </section>
+
+          <section class="report-panel panel" aria-label="诊断报告">
+            <div class="panel-header"><div class="panel-title"><div class="report-icon"><i data-lucide="file-chart-column"></i></div><div><strong>诊断报告</strong><span id="reportStatus">等待对话完成</span></div></div><button class="icon-button subtle" id="resetSession" title="重新开始"><i data-lucide="rotate-ccw"></i></button></div>
+            <div id="reportEmpty" class="report-empty"><div class="empty-orbit"><i data-lucide="radar"></i></div><h3>报告会在这里展开</h3><p>完成左侧对话后，启动决策、现状判断、3 个智能体建议、7 天验证计划、工期与价格区间会自动整理。</p><div class="empty-note"><i data-lucide="info"></i><span>价格为实施成本区间，依据工作量估算，不承诺收益数字。</span></div></div>
+            <div id="reportContent" class="report-content hidden"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-samples">
+        <div class="page-heading compact-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>CASE LIBRARY</div><h2>3 份样例报告，<em>先看诊断长什么样。</em></h2><p class="lede">使用虚构企业演示完整交付链路，打开报告即可下载 Markdown 文件。</p></div><div class="heading-meta"><span class="mono">SAMPLES / 03</span></div></div>
+        <div class="sample-grid" id="sampleGrid"></div>
+        <div class="sample-detail panel hidden" id="sampleDetail"></div>
+      </section>
+
+      <section class="view" id="view-knowledge">
+        <div class="page-heading compact-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>KNOWLEDGE BASE</div><h2>先找价值，<em>再谈怎么落地。</em></h2><p class="lede">知识库先回答企业怎么用 AI 增收、降本、提速和复制，再用治理、安全和合规资料校验边界，帮助老板判断 AI 能从哪条业务链开始。</p></div><div class="heading-meta"><span class="mono">SOURCES / 21</span></div></div>
+        <div class="knowledge-note panel"><div class="knowledge-note-icon"><i data-lucide="badge-check"></i></div><div><strong>当前覆盖 21 条权威依据</strong><span>经营价值与规模化资料来自 McKinsey、Stanford HAI、Deloitte、IBM、Accenture、Microsoft、PwC、WEF 和国务院规划，治理依据来自 NIST、ISO/IEC、OECD、UNESCO、中国法律法规和监管文件。报告会优先带出经营价值资料，再按场景补充边界依据。</span></div></div>
+        <div class="knowledge-filters" role="group" aria-label="知识库分类"><button class="knowledge-filter active" data-filter="all">全部 <b>21</b></button><button class="knowledge-filter" data-filter="经营价值与转型">经营价值与转型</button><button class="knowledge-filter" data-filter="规模化与组织">规模化与组织</button><button class="knowledge-filter" data-filter="战略与政策">战略与政策</button><button class="knowledge-filter" data-filter="治理与风险底座">治理与风险底座</button></div>
+        <div class="knowledge-grid" id="knowledgeGrid"></div>
+      </section>
+
+      <section class="view" id="view-method">
+        <div class="page-heading compact-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>METHOD NOTE</div><h2>一套适合电话现场的，<em>小而完整的诊断流程。</em></h2><p class="lede">先收集业务事实，再给出能被业务负责人接住的试点建议。</p></div></div>
+        <div class="method-grid">
+          <article class="method-card"><span class="method-no">01</span><i data-lucide="messages-square"></i><h3>问 10 个问题</h3><p>从业务、频次、资料、系统、风险、牵头人和 AI 采用情况快速收敛，控制在 20 分钟内。</p></article>
+          <article class="method-card"><span class="method-no">02</span><i data-lucide="scan-search"></i><h3>找一个切口</h3><p>优先选择高频、可审核、边界清晰的流程，先把试点做小。</p></article>
+          <article class="method-card"><span class="method-no">03</span><i data-lucide="boxes"></i><h3>给三条路径</h3><p>每条建议都写清输入、工作流、负责人、工期和价格估算依据。</p></article>
+          <article class="method-card"><span class="method-no">04</span><i data-lucide="file-down"></i><h3>带走一份报告</h3><p>报告可下载为 Markdown，适合发给业务负责人继续讨论和补充事实。</p></article>
+        </div>
+        <div class="principles panel"><div class="principle-head"><i data-lucide="scale"></i><div><strong>诊断依据与边界</strong><span>每份报告都看价值、可行性、规模化和风险</span></div></div><div class="principle-list"><div><b>A</b><span>经营价值依据来自公开研究，先把场景映射到增收、降本、提速或复用。</span></div><div><b>B</b><span>落地依据看流程频次、资料版本、数据出口和负责人投入，决定先试点还是先补基础。</span></div><div><b>C</b><span>规模化依据看人机分工、培训、真实样本评测和复制到第二个场景的条件。</span></div><div><b>D</b><span>不承诺收益数字，敏感数据先脱敏分权，对外发送、写回系统和高风险判断保留人工确认。</span></div></div></div>
+      </section>
+
+      <footer class="site-footer"><span>诊断台 / Enterprise AI transformation</span><span>本地演示 · 数据保存在当前设备</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
