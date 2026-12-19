@@ -65,6 +65,17 @@ Markdown 报告中的「数据分析与引用」章节和网页中的同名区�
 
 知识库的标题、发布机构、年份、用途、诊断核对项和证据清单还保存在 `知识库说明.md` 与 SQLite 的 `knowledge_sources` 表中。公开研究只用于建立诊断框架，企业最终建议仍需以企业上传资料、真实样本和人工核对为准。
 
+## 验收对照
+
+| 要求 | 实现与验证 |
+| --- | --- |
+| 不能只提交单个 HTML 预览文件 | `server.py` 提供后端 API，`static/` 提供前端，`data/diagnosis.db` 由启动流程创建，仓库还包含样例资料和截图。 |
+| 真实数据库与数据持久化 | SQLite 建立 `sessions`、`messages`、`answers`、`reports`、`materials`、`knowledge_sources` 六类业务表。诊断会话重启服务后仍可读回。 |
+| 手机端适配 | `static/index.html` 设置 viewport，`static/app.css` 在 1180px、840px、500px 断点调整布局。窄屏实测无横向溢出，聊天区和报告区改为单列。 |
+| 明暗主题切换 | `#themeToggle` 调用 `setTheme`，主题写入 `localStorage`，`body[data-theme="dark"]` 提供深色变量和组件样式。浏览器实测两种主题均可切换。 |
+| 交付完整项目 | README、启动脚本、后端、前端、数据库初始化、API、样例资料、知识库说明和五张演示截图均已提交。克隆后运行 `python server.py` 即可启动。 |
+| README 写清模型来源、引用和链接 | README 已说明本地规则引擎不调用外部模型 API，并列出 21 条公开来源链接。页面和报告也会显示来源链接。 |
+
 ## 数据和边界
 
 - 报告中的企业、业务和样例数据均为虚构演示数据。
