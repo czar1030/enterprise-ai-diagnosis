@@ -32,6 +32,39 @@ Markdown 报告中的「数据分析与引用」章节和网页中的同名区�
 
 仓库内的 `samples/企业AI诊断-脱敏样例资料` 包含四家虚构企业的脱敏演示资料。克隆仓库后可直接用这些资料验证上传、字段识别和报告建议。它们不对应任何真实企业或真实经营记录。
 
+## 模型来源、引用与链接
+
+本仓库当前使用本地规则诊断引擎，不调用 OpenAI、DeepSeek 或其他外部大模型 API，不需要 API Key。诊断逻辑、字段识别、评分、建议模板和报告生成均在 `server.py` 中完成，数据库使用 Python 标准库 `sqlite3`。因此项目可以离线启动，报告结果可由代码和上传资料复核。
+
+知识库共有 21 条公开来源，页面的「专业知识库」和报告的「参考资料」会显示对应链接。经营价值与企业转型依据包括：
+
+- [McKinsey · The economic potential of generative AI](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-economic-potential-of-generative-ai-the-next-productivity-frontier)
+- [McKinsey · The State of AI](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai)
+- [Stanford HAI · AI Index Report 2025](https://hai.stanford.edu/ai-index/2025-ai-index-report)
+- [Deloitte · State of Generative AI in the Enterprise 2024](https://www2.deloitte.com/us/en/insights/focus/cognitive-technologies/state-of-generative-ai-in-the-enterprise.html)
+- [IBM · Global AI Adoption Index 2023](https://www.ibm.com/thought-leadership/institute-business-value/en-us/report/global-ai-adoption-index)
+- [Accenture · A New Era of Generative AI for Everyone](https://www.accenture.com/us-en/insights/technology/generative-ai)
+- [WEF · Future of Jobs Report 2025](https://www.weforum.org/publications/the-future-of-jobs-report-2025/)
+- [PwC · AI Jobs Barometer 2024](https://www.pwc.com/gx/en/issues/artificial-intelligence/ai-jobs-barometer.html)
+- [Microsoft · Work Trend Index 2024](https://www.microsoft.com/en-us/worklab/work-trend-index/2024)
+
+治理、数据和中国监管依据包括：
+
+- [NIST · AI Risk Management Framework 1.0](https://www.nist.gov/itl/ai-risk-management-framework)
+- [NIST · Generative AI Profile](https://www.nist.gov/itl/ai-risk-management-framework/ai-rmf-generative-ai-profile)
+- [ISO/IEC 42001:2023](https://www.iso.org/standard/81230.html)
+- [ISO/IEC 23894:2023](https://www.iso.org/standard/77304.html)
+- [ISO/IEC 27001:2022](https://www.iso.org/standard/27001.html)
+- [中华人民共和国个人信息保护法](https://www.gov.cn/xinwen/2021-08/20/content_5632486.htm)
+- [生成式人工智能服务管理暂行办法](https://www.gov.cn/zhengce/2023-07/13/content_6891752.htm)
+- [中华人民共和国数据安全法](https://www.gov.cn/xinwen/2021-06/11/content_5616912.htm)
+- [中华人民共和国网络安全法](https://www.gov.cn/xinwen/2016-11/07/content_5129723.htm)
+- [国务院《新一代人工智能发展规划》](https://www.gov.cn/zhengce/content/2017-07/20/content_5211996.htm)
+- [OECD AI Principles](https://oecd.ai/en/ai-principles)
+- [UNESCO Recommendation on the Ethics of Artificial Intelligence](https://unesdoc.unesco.org/ark:/48223/pf0000381137)
+
+知识库的标题、发布机构、年份、用途、诊断核对项和证据清单还保存在 `知识库说明.md` 与 SQLite 的 `knowledge_sources` 表中。公开研究只用于建立诊断框架，企业最终建议仍需以企业上传资料、真实样本和人工核对为准。
+
 ## 数据和边界
 
 - 报告中的企业、业务和样例数据均为虚构演示数据。
